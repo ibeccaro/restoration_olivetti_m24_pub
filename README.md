@@ -3,11 +3,11 @@
 ![M24](img/m24.jpeg)
 A friend came with this untested M24 he wanted to restore.
 
-The machine was not powered on since years so before the nbfirst poweron attempt at least a deep cleaning was needed.
+The machine was not powered on since years so before the the first poweron attempt at least a deep cleaning was needed.
 
 At the first poweron attempt (AFAIK its X2 caps are not as dangerous as RIFA and no, i did not test the PSU output first!) the machine gave no signs of life, no fans, nothing, so the hope was for a bad power supply, and actually it was.
  
-By replacing the psu with a known working one the M24 powered on regularilly (these machines are quite mules) with the hard disk spinning but not being detected and the monitor flickering vertically.
+By replacing the psu with a known working one the M24 powered on regularilly (these machines are quite mules) with the hard disk spinning but not being detected and the monitor flickering vertically and some missed keystrokes.
 
 ## Dissassembly
 Disassembling the M24 was as always easy, two screws on the back of the CPU for the upper cover and two others for the lower one. By removeing the upper cover you get access to the video card, the bus converter board with custom olivetti slots extension to 8 bit isa, the mfm hard disk controller, the PSU and the drives castle.
@@ -45,13 +45,13 @@ Now the POST detected 1 hard disk present but is still not booting.
 
 Booting from the customer disk (image prensent in this repo) the diagnostic started regularilly but the hard disk was still not detected nor working (LLF luckilly failed).
 
-I removed the disk cables to make some mechanical intervention on the disk itself (a bit of oil on stepper motor and so) and reconnecting it i noticed the labels indicating the upper and lower sides of the controller connection were misplaced, so the control cable was connected upside down before. 
+I removed the disk cables to make some mechanical intervention on the disk itself (a bit of oil on stepper motor and so) and reconnecting it i noticed the labels indicating the upper and lower sides of the controller connection were misplaced, the control cable was connected upside down. 
 
 Reconnecting it in the correct way made the hard disk start regularilly with the machine booting from it to MS-DOS 2.11 prompt, with its old content still available and ready to be backed up.
 
 ![MS-DOS 2,11](img/screen_msdos211.jpeg)
 
-I call this odd situations, presenting regularilly on every M24 i encountered, **"the M24 curse"**: there's no way to find one with the controller jumpers configured correctly and this one in particular had the mainboard dip switches configured badly and the control flat cable reversed also.
+I call this odd situations, presenting regularilly on every M24 i encountered, **"the M24 curse"**: NO WAY you'll find one with the controller jumpers configured correctly and this one in particular had the mainboard dip switches configured badly and the control flat cable reversed also.
 
 
 ## Monitor Restoration
@@ -84,7 +84,7 @@ below i'm listing trimmers available according to monitor manual, in this case t
 ## MFM Hard disk content preservation
 My friend asked if it was possible to preserve the hard disk content to give it back to the previous M24 owner.
 
-Sadly i do not possess an MFM emulator like this one [Like] able to take images of the disk, nor and appropriate linux (or other os) box active to use the isa 8 bit controller directly. So i proceeded to connect a laptop linux box with serial RS232 a null modem cable and transferred the data on the disk with Telix 2 on m24 to minicom on linux.
+Sadly i do not possess an MFM emulator like this one [MFM Hard Disk Reader/Emulator](https://www.pdp8online.com/mfm/) able to take images of the disk, nor and appropriate linux (or other os) box active to use the isa 8 bit controller directly. So i proceeded to connect a laptop linux box with serial RS232 a null modem cable and transferred the data on the disk with Telix 2 on m24 to minicom on linux.
 The direct transfer gave often errors so i proceeded files with pkzip to compress every single directory (including root) and transferring the zip files
 
 the softwares used and the hard disk content are present in this repository
