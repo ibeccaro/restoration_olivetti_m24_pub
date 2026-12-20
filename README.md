@@ -66,7 +66,11 @@ The computer came with an ANK2642 Keyboard 2 with the old QZERTY italian layout
 Wonderful as all the ANK db9 keyboards from Olivetti it also need some deep cleaning and fix since it misses keystrokes more often than its necessary, The cable was in straordinary good condition (often the plastic sleeve deteriorates and disintegrate)
 ![Mainboard](img/kbd1.jpeg)
 
-My friend said he'll do this himself, so maybe later i'll add some photos of switches and internals of Olivetti Keyboards from him to refer
+My friend said he'll do this himself, i just add a pair of photos of the switches, after the keycap is carefully extracted you can remove the switches from the keyboard by gently pressing the side tabs of the switch.
+I highly recommend not to remove the metal protection around the keyboard pcb.
+
+![Mainboard](img/kbd_switches_2.jpeg)
+![Mainboard](img/kbd_switches_1.jpeg)
 
 
 
