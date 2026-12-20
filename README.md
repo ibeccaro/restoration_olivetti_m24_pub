@@ -150,7 +150,7 @@ After backing up content i proceeded to "clean" it and resinstalling software fr
 I chosed to install and AT&T 6300 MS DOS 3.30, since it is the US market version of M24 and i already have a complete set of diskettes ready. Booting from the START disk from the dos prompt
 
 ```
-A:>SELECT C: 039 IT
+A:>SELECT A: C: 039 IT
 ```
 
 After that once telix was installed, i proceeded with serial transfer of further software to install
