@@ -7,7 +7,7 @@ The machine was not powered on since years so before the the first poweron attem
 
 At the first poweron attempt (AFAIK its X2 caps are not as dangerous as RIFA and no, i did not test the PSU output first!) the machine gave no signs of life, no fans, nothing, so the hope was for a bad power supply, and actually it was.
  
-By replacing the psu with a known working one the M24 powered on regularilly (these machines are quite mules) with the hard disk spinning but not being detected and the monitor flickering vertically and some missed keystrokes.
+By replacing the psu with a known working one the M24 powered on regularilly (these machines are quite mules) with the hard disk spinning but not being detecte, the monitor flickering vertically and some missed keystrokes.
 
 ## Dissassembly
 Disassembling the M24 was as always easy, two screws on the back of the CPU for the upper cover and two others for the lower one. By removeing the upper cover you get access to the video card, the bus converter board with custom olivetti slots extension to 8 bit isa, the mfm hard disk controller, the PSU and the drives castle.
@@ -20,6 +20,10 @@ the video card is the classic GO380 with its db25 output and its Motorola 6845 c
 ![upper internals video card](img/upper_internals2_video_card2.jpeg)
 ![upper internals video card](img/video_card_go380.svg)
 
+as you can see the graphic card has its 4 connectors for bus in the lower side: the first two connector set is for the bus converter, the second set is for the mainboard, between them is the connection to the PSU wich takes power and delivers to bus converter and mainboard, and additional 12v input from PSU is on the right, just above the db25 connector for the monitor
+![upper internals video card](img/video_card_go380_1.png)
+![upper internals video card](img/video_card_go380_2.png)
+
 The PSU is the canonical Alitec LA16 220VAC, with its particular connections
 
 ![Upper internals PSU connections](img/upper_internals3_psu_conn.jpeg)
@@ -30,13 +34,53 @@ The drive castle consists of the miniscribe mfm hard disk, and a 5,25 floppy dis
 ![Upper internals Drive castle and conn](img/upper_internals_drive_castle2.jpeg)
 ![Upper internals Drive castle miniscribe hdd](img/upper_internals_drive_castle_hdd_miniscribe.jpeg)
 
+After accessing the upper part of the machine i went to check the mainboard by removing the lower cover of the machine, exposing the real mainboard.
+
+![Lower cover removal](img/lower_cover0.jpeg)
+![Lower cover removal](img/lower_cover.jpeg)
+
+This is the mainboard exposed: on the left the db9 for the keyboard and db25 for serial and parallel, in the lower site edge connetors to the graphic card, on the left, the reset switch and the speaker just below the Varta battery
+![Mainboard](img/mainboard_2.png)
+![Mainboard](img/mainboard_3.png)
+
+intel 8086-2 CPU and socket for intel 8087 coprocessor
+![Mainboard](img/mainboard_8086.jpeg)
+
+despite the abundand dirt covering many parts of the mainboard the Varta battery was in extremely good conditions, with some dust on it, but without any kind of deposits on it or on the components around it, i proceeded to immediate removal of the battery.
+![Mainboard](img/mainboard_varta.jpeg)
+
+As i said despite the abundant dirt around, there was no signs of deposits or oxydation on the mainboard. Here is the graphic card and psu connection area
+![Mainboard](img/mainboard_1.jpeg)
+
+These are the two dip switches set, definining various option from the machine like how many RAM is installed and how (mainboard, chips, expansion card), floppies installed and their behavious, hard disk management, coprocessor etc
+![Mainboard](img/mainboard_dip.jpeg)
+
+Documentation for those dip switches is available in the quick service guide available also in this repo.
+
+## The ANK2462 Keyboard 2
+The computer came with an ANK2642 Keyboard 2 with the old QZERTY italian layout
+![Mainboard](img/kbd4.jpeg)
+![Mainboard](img/kbd2.jpeg)
+![Mainboard](img/kbd3.jpeg)
+
+Wonderful as all the ANK db9 keyboards from Olivetti it also need some deep cleaning and fix since it misses keystrokes more often than its necessary, The cable was in straordinary good condition (often the plastic sleeve deteriorates and disintegrate)
+![Mainboard](img/kbd1.jpeg)
+
+My friend said he'll do this himself, so maybe later i'll add some photos of switches and internals of Olivetti Keyboards from him to refer
+
+
+
 
 ## MFM Hard Disk restoration "The M24 Curse"
 The controller was an ST506 Olivetti GO391 and the hard disk a miniscribe 5,25" half size unit, possibly a Miniscribe 3425 as from working configuration (documentation is present in this repository)
-. 
 
 ![Go391](img/mfm_hdd_controller_go391_1.jpeg)
 ![Go391](img/mfm_hdd_controller_go391_2a.jpeg)
+
+
+the controller, as it happens for other Olivetti MFM controllers, is a Western Digital, in this case a WD1002S-WX2, rebranded and with the ROM stripped for use with M24 system ROM.
+![Go391](img/mfm_hdd_controller_wd1002s-wx2_1.jpg)
+![Go391](img/mfm_hdd_controller_wd1002s-wx2_2.svg)
 
 The first intervention was to make the hard disk work again, and it came out both mainboard dip switches and controller jumpers was pseudo randomly configured, in particular non-existant controller bios was enabled and headscurrent settings was wrong. 
 
@@ -55,7 +99,7 @@ I call this odd situations, presenting regularilly on every M24 i encountered, *
 
 
 ## Monitor Restoration
-I actualy never opened an M24 monitor (a monochrome Hantarex MDU1231 from Florence rebranded int this case) , so i have to thank Antonio Busi, a former olivetti technician, for pointing me immediatly in the right direction for the trimmers to touch.
+I actualy never opened an M24 monitor (a monochrome Hantarex MDU1231 from Florence rebranded int this case) , so i have to thank Antonio Busi, a former olivetti technician, for pointing me immediatly towards the right direction for the trimmers to touch.
 
 ![Monitor internals](img/monitor_internals1.jpeg)
 ![Monitor internals](img/monitor_internals1.jpeg)
@@ -84,15 +128,31 @@ below i'm listing trimmers available according to monitor manual, in this case t
 ## MFM Hard disk content preservation
 My friend asked if it was possible to preserve the hard disk content to give it back to the previous M24 owner.
 
-Sadly i do not possess an MFM emulator like this one [MFM Hard Disk Reader/Emulator](https://www.pdp8online.com/mfm/) able to take images of the disk, nor and appropriate linux (or other os) box active to use the isa 8 bit controller directly. So i proceeded to connect a laptop linux box with serial RS232 a null modem cable and transferred the data on the disk with Telix 2 on m24 to minicom on linux.
+Sadly i do not possess an MFM emulator like this one [MFM Hard Disk Reader/Emulator](https://www.pdp8online.com/mfm/) able to take images of the disk, nor and appropriate linux (or other os) box active to use the isa 8 bit controller directly. 
+
+So i proceeded to connect a laptop linux box with serial RS232 and a null modem cable and transferred the data on the disk with Telix 2 on m24 to minicom on linux.
+
 The direct transfer gave often errors so i proceeded files with pkzip to compress every single directory (including root) and transferring the zip files
 
 the softwares used and the hard disk content are present in this repository
 
 
+![Monitor internals](img/telix.jpeg)
+
+
 ## Software reinstall to obtain a "clean" machine
 After backing up content i proceeded to "clean" it and resinstalling software from scratch.
-I chosed to install and AT&T 6300 MS DOS 3.30, since it is the US market version of M24 and i already have a complete set of diskettes ready.
+
+I chosed to install and AT&T 6300 MS DOS 3.30, since it is the US market version of M24 and i already have a complete set of diskettes ready. Booting from the START disk from the dos prompt
+
+```
+A:>SELECT C: 039 IT
+```
+
+After that once telix was installed, i proceeded with serial transfer of further software to install
+<br>
+<br>
+<br>
 
 
 
