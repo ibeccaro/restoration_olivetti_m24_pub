@@ -20,7 +20,7 @@ the video card is the classic GO380 with its db25 output and its Motorola 6845 c
 ![upper internals video card](img/upper_internals2_video_card2.jpeg)
 ![upper internals video card](img/video_card_go380.svg)
 
-as you can see the graphic card has its 4 connectors for bus in the lower side: the first two connector set is for the bus converter, the second set is for the mainboard, between them is the connection to the PSU wich takes power and delivers to bus converter and mainboard, and additional 12v input from PSU is on the right, just above the db25 connector for the monitor
+as you can see the graphic card has its 4 connectors for bus in the lower side: the first two connector set is for the bus converter, the second set is for the mainboard, between them is the connection to the PSU wich takes power and delivers to bus converter and mainboard, and additional 12v input from PSU is on the right, just above the monitor db25 connector
 ![upper internals video card](img/video_card_go380_1.png)
 ![upper internals video card](img/video_card_go380_2.png)
 
