@@ -5,7 +5,7 @@ A friend came with this untested M24 he wanted to restore.
 
 The machine was not powered on since years so before the the first poweron attempt at least a deep cleaning was needed.
 
-At the first poweron attempt (AFAIK its X2 caps are not as dangerous as RIFA and no, i did not test the PSU output first!) the machine gave no signs of life, no fans, nothing, so the hope was for a bad power supply, and actually it was.
+At the first poweron attempt (AFAIK its X2 caps are not as dangerous as RIFA are and no, i did not test the PSU output first!) the machine gave no signs of life, no fans, nothing, so the hope was for a bad power supply, and actually it was.
  
 By replacing the psu with a known working one the M24 powered on regularilly (these machines are quite mules) with the hard disk spinning but not being detecte, the monitor flickering vertically and some missed keystrokes.
 
@@ -63,10 +63,10 @@ The computer came with an ANK2642 Keyboard 2 with the old QZERTY italian layout
 ![Mainboard](img/kbd2.jpeg)
 ![Mainboard](img/kbd3.jpeg)
 
-Wonderful as all the ANK db9 keyboards from Olivetti it also need some deep cleaning and fix since it misses keystrokes more often than its necessary, The cable was in straordinary good condition (often the plastic sleeve deteriorates and disintegrate)
+Wonderful as all the ANK db9 keyboards from Olivetti it also need some deep cleaning and fix since it misses keystrokes more often than its necessary, The cable was in extraordinary good condition (often the plastic sleeve deteriorates and disintegrate)
 ![Mainboard](img/kbd1.jpeg)
 
-My friend said he'll do this himself, i just add a pair of photos of the switches, after the keycap is carefully extracted you can remove the switches from the keyboard by gently pressing the side tabs of the switch.
+My friend said he'll do this himself, so i'll just add a pair of photos of the switches for his convenience and reference, after the keycap is carefully extracted you can remove the switches from the keyboard by gently pressing the side tabs of the switch.
 I highly recommend not to remove the metal protection around the keyboard pcb.
 
 ![Mainboard](img/kbd_switches_2.jpeg)
